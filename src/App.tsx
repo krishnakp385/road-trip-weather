@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Alerts } from "./components/Alerts";
+import { InstallHint } from "./components/InstallHint";
 import { MapView } from "./components/MapView";
+import { OfflineBanner } from "./components/OfflineBanner";
 import { Timeline } from "./components/Timeline";
 import { TripForm, type StopDraft } from "./components/TripForm";
 import { HOME_PLACE } from "./lib/geocode";
@@ -213,15 +215,12 @@ export function App() {
 
   return (
     <div className="app">
+      <OfflineBanner />
       <div className="sidebar">
         <header className="masthead">
           <div className="brand-row">
             <div className="brand">
-              <svg className="mark" viewBox="0 0 36 36" aria-hidden="true">
-                <rect width="36" height="36" rx="10" fill="#f3d2b6" />
-                <path d="M7 24c4-9 7-9 11 0s7 9 11 0" fill="none" stroke="#8e3410" strokeWidth="2.4" strokeLinecap="round" />
-                <circle cx="18" cy="13" r="3" fill="#1f7a45" />
-              </svg>
+              <img className="mark" src={`${import.meta.env.BASE_URL}icons/icon-192.png`} width={40} height={40} alt="" />
               <div>
                 <p className="eyebrow">Weather when you get there</p>
                 <h1>Road Trip Weather</h1>
@@ -322,6 +321,7 @@ export function App() {
             Service. Places from Photon. Map data © OpenStreetMap contributors.
           </footer>
         </div>
+        <InstallHint />
       </div>
 
       <div className="map-wrap">

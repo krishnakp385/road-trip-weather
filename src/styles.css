@@ -27,6 +27,10 @@
 
 html, body, #root { height: 100%; }
 
+html {
+  background: var(--pine);
+}
+
 body {
   margin: 0;
   background: var(--cream);
@@ -34,6 +38,14 @@ body {
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.45;
+  min-height: 100dvh;
+}
+
+@media (display-mode: standalone) {
+  body {
+    /* Keep the pine status-bar bleed under the notch; cream starts with the app chrome. */
+    background: var(--cream);
+  }
 }
 
 button, input { font: inherit; touch-action: manipulation; }
@@ -72,14 +84,22 @@ h1, h2, h3, p { margin: 0; }
     radial-gradient(1200px 180px at 0% -20%, rgba(243, 210, 182, 0.16), transparent 50%),
     var(--pine);
   color: #f6f1e7;
-  padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 16px;
 }
 
 .brand-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 
 .brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
 
-.mark { width: 40px; height: 40px; flex: none; }
+.mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+  background: var(--sand);
+}
 
 .eyebrow {
   font-size: 0.72rem;
@@ -470,7 +490,64 @@ input[type="range"] { width: 100%; accent-color: var(--rust); height: 28px; }
 
 .quiet-note, .credits { padding: 0 16px 8px; }
 
-.credits { padding-bottom: calc(18px + env(safe-area-inset-bottom)); font-size: 0.78rem; line-height: 1.4; }
+.credits {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.offline-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #3a2b18;
+  color: #f6e2bf;
+  padding: 10px 16px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.install-hint {
+  position: sticky;
+  bottom: 0;
+  z-index: 35;
+  margin: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(23, 36, 30, 0.96);
+  color: #f6f1e7;
+  border-top: 1px solid rgba(246, 241, 231, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-hint p { font-size: 0.92rem; line-height: 1.35; }
+
+.install-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.install-primary,
+.install-dismiss {
+  min-height: 40px;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-weight: 650;
+}
+
+.install-primary {
+  border: 0;
+  background: var(--sand);
+  color: var(--rust-deep);
+}
+
+.install-dismiss {
+  border: 1px solid rgba(246, 241, 231, 0.28);
+  background: transparent;
+  color: #f6f1e7;
+}
 
 .alert-list { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
 

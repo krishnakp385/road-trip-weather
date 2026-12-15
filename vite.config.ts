@@ -3,7 +3,14 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
-const BASE = "/road-trip-weather/";
+/** GitHub Pages project site needs `/road-trip-weather/`. Root hosts (e.g. app hosting) use `BASE_PATH=/`. */
+function resolveBase(): string {
+  const raw = process.env.BASE_PATH ?? "/road-trip-weather/";
+  if (raw === "/" || raw === "") return "/";
+  return raw.endsWith("/") ? raw : `${raw}/`;
+}
+
+const BASE = resolveBase();
 
 export default defineConfig({
   base: BASE,

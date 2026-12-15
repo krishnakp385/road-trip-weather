@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "BASE_PATH=/road-trip-weather/ npm run build",
+    "build:root": "BASE_PATH=/ npm run build",
     "preview": "vite preview --host 0.0.0.0 --port 5173",
     "test": "vitest run"
   },

@@ -34,7 +34,9 @@ jobs:
         run: npm test
 
       - name: Build
-        run: npm run build
+        run: npm run build:pages
+        env:
+          BASE_PATH: /road-trip-weather/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

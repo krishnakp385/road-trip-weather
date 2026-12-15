@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL Vite prints. `npm test` runs the unit tests, and `npm run build` typechecks and builds the static app for GitHub Pages (`base` is `/road-trip-weather/`).
+Open the local URL Vite prints. `npm test` runs the unit tests. `npm run build` (and `npm run build:pages`) typecheck and build for GitHub Pages with `base` `/road-trip-weather/`. For root-path hosts, use `npm run build:root` (`BASE_PATH=/`).
 
 Pushes to `main` deploy through GitHub Actions to GitHub Pages.
 
